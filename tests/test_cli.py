@@ -31,6 +31,16 @@ class TestCli(unittest.TestCase):
                                                 'drift': {'coupon': 0, 'distance': 0}}}
         self.assertEqual([json.loads(line) for line in result.stdout.splitlines()], [expected, expected])
 
+    def test_flex_fixture_serves_both_teams_from_one_shared_nearest(self):
+        payload = (ROOT / 'fixtures' / 'flex.jsonl').read_bytes()
+        result = invoke(CATALOG, payload)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        expected = {'id': '0', 'allocations': {
+            'drift': {'coupon': 0, 'distance': 0},
+            'survey': {'coupon': 1, 'distance': 4}}}
+        self.assertEqual([json.loads(line) for line in result.stdout.splitlines()],
+                         [expected, expected])
+
     def test_streaming_caller_can_read_back_before_closing_stdin(self):
         with subprocess.Popen([sys.executable, '-B', '-m', 'couponbench', str(CATALOG)],
                               cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
