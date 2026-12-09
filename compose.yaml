@@ -1,0 +1,6 @@
+services:
+  couponbench:
+    build:
+      context: .
+    stdin_open: true
+    network_mode: none

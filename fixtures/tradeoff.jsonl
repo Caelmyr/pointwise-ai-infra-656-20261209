@@ -1,0 +1,2 @@
+{"op": "allocate", "id": "0", "survey": {"reading": [0, 0], "limit": 4}, "drift": {"reading": [0, 0], "limit": 4}}
+{"op": "read", "id": "0"}

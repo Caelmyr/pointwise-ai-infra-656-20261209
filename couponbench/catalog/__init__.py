@@ -1,0 +1,1 @@
+"""Coupon Bench catalog package."""
